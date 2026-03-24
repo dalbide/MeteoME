@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com;">
+  <title>MeteoME</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">☀️</button>
+  <main class="container">
+    <h1>MeteoME</h1>
+
+    <form id="searchForm">
+      <input id="cityInput" type="search" placeholder="Inserisci città (es. Milano, Roma, Venezia)" required />
+      <button type="submit">Cerca</button>
+      <button type="button" id="clearAllBtn" style="background: #ff4757; margin-left: 10px;">🗑️ Svuota tutto</button>
+    </form>
+
+    <!-- Toggle unità -->
+    <div id="unitToggle" class="card" style="display:flex;gap:.5rem;align-items:center;max-width:220px;">
+      <label><input type="radio" name="unit" value="c" checked> °C</label>
+      <label><input type="radio" name="unit" value="f"> °F</label>
+    </div>
+
+    <div id="filterBar" style="margin-top: 0.8rem; margin-bottom: 1rem; display:flex; gap:.5rem; align-items:center;">
+      <button type="button" id="filterModeBtn" style="padding:.6rem 1rem; border-radius:8px; border:1px solid #ccc; background:#fff;">🌐 Tutte</button>
+      <span id="filterStatus" style="color:#555; font-size:.9rem;">Mostra: tutte</span>
+    </div>
+
+    <section id="result" class="hidden">
+      <h2 id="location"></h2>
+      <div id="current" class="card"></div>
+      <div id="forecast" class="forecast"></div>
+    </section>
+
+    <div id="error" class="error hidden"></div>
+  </main>
+
+  <footer style="text-align: center; margin-top: 2rem; font-size: 0.8rem; color: #666;">
+    <p><strong>Privacy Notice:</strong> Questa app non raccoglie né memorizza dati personali. Le ricerche vengono inviate direttamente ai servizi pubblici di Open-Meteo per ottenere dati meteo. Nessun dato viene salvato sul server.</p>
+  </footer>
+
+  <!-- Carica solo app.js come modulo ES, che importerà gli altri -->
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

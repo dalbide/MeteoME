@@ -1,0 +1,21 @@
+# Third-Party Licenses
+
+This project uses the following third-party libraries, all of which have licenses that permit commercial use:
+
+## Dependencies
+
+- **@babel/core**: MIT License
+- **@babel/preset-env**: MIT License
+- **@testing-library/dom**: MIT License
+- **@testing-library/jest-dom**: MIT License
+- **babel-jest**: MIT License
+- **jest**: MIT License
+- **jest-environment-jsdom**: MIT License
+- **msw**: MIT License
+- **whatwg-fetch**: MIT License
+
+## License Summary
+
+All dependencies use permissive open-source licenses (MIT, ISC, BSD, Apache-2.0) that allow commercial use, modification, and distribution, provided that copyright notices are retained.
+
+For full license texts, see the respective packages on npm or their repositories.
